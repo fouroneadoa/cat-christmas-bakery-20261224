@@ -413,10 +413,10 @@ def scene():
         col = mix(C('#f3d9b0'), C('#8a5a36'), t * 0.55)
         rect(0, 0, 1024, 3, col) if i == 0 else None
     r = random.Random(99)
-    for _ in range(13500):
+    for _ in range(5400):
         x, y = r.uniform(0, 1024), r.uniform(0, 1024)
         c = C('#ffffff') if r.random() < 0.5 else C('#7a4a2b')
-        circle(x, y, r.uniform(0.6, 1.2), mix(c, C('#eec493'), 0.78))
+        circle(x, y, r.uniform(0.5, 0.9), mix(c, C('#eec493'), 0.89))
 
 def draw_cat():
     cx = 500
@@ -595,16 +595,23 @@ def draw_foreground():
     for i, gx in enumerate(range(hx - 66, hx + 70, 22)):
         circle(gx, hy - 14, 7, [RED, GREEN, GOLD][i % 3])
     gingerbread_man(hx - 104, hy - 44, 0.72)
-    # piping bag from right paw to roof peak
+    # piping bag from right paw to roof peak (warm outline/shadow so it
+    # separates from the snowy window behind it)
+    poly([(719, 445), (845, 445), (788, 560)], C('#c08a4e'))
     poly([(724, 448), (840, 448), (788, 556)], C('#fdf6e3'))
+    poly([(782, 448), (840, 448), (788, 556)], C('#e6cf9f'))
     poly([(724, 448), (782, 448), (788, 556)], C('#f0e2c8'))
+    ellipse(782, 448, 61, 22.5, C('#c99a5e'))
     ellipse(782, 448, 58, 20, C('#fffaf0'))
-    circle(782, 428, 17, C('#f0e2c8')); circle(770, 418, 11, C('#fdf6e3'))
-    curve((752, 462), (764, 500), (778, 540), 4.5, C('#d9c9a4'))
-    curve((812, 462), (802, 500), (792, 540), 4.5, C('#d9c9a4'))
+    circle(782, 428, 19, C('#c99a5e')); circle(782, 428, 17, C('#f0e2c8'))
+    circle(770, 418, 13, C('#c99a5e')); circle(770, 418, 11, C('#fdf6e3'))
+    curve((752, 462), (764, 500), (778, 540), 5.5, C('#b98d55'))
+    curve((812, 462), (802, 500), (792, 540), 5.5, C('#b98d55'))
+    poly([(788, 560), (773, 530), (803, 532)], C('#8a6a4a'))
     poly([(788, 556), (776, 532), (800, 534)], C('#c8ccd4'))
-    curve((788, 556), (786, 562), (784, 568), 7, C('#ffffff'), 4)
-    circle(782, 584, 9, C('#ffffff'))
+    curve((788, 556), (786, 564), (784, 572), 13, C('#d9b078'), 9)
+    curve((788, 556), (786, 564), (784, 572), 8, C('#ffffff'), 5)
+    circle(782, 584, 12, C('#d9b078')); circle(782, 584, 9.5, C('#ffffff'))
     ellipse(774, 486, 34, 31, CAT_L, 18)  # paw squeezing bag
     for i in range(3):
         curve((756 + i * 18, 468), (754 + i * 18, 486), (758 + i * 18, 502), 4, CAT_D)
@@ -625,11 +632,12 @@ def draw_foreground():
     # foreground left: big gingerbread men + flour sack; right: jam tarts
     ellipse(150, 958, 132, 34, C('#f0e2c8')); ellipse(150, 950, 132, 34, PAPER)
     gingerbread_man(104, 896, 1.25); gingerbread_man(200, 914, 1.0, C('#8a4f26'))
-    poly([(862, 1024), (872, 924), (952, 924), (964, 1024)], C('#e8dcc0'))
-    poly([(872, 924), (952, 924), (946, 894), (878, 894)], C('#d9c9a4'))
-    ellipse(912, 896, 34, 12, C('#ffffff'))
-    text('FLOUR', 912, 946, 22, WOOD_D, 0.06)
-    paw_print(912, 996, 1.0, mix(WOOD, C('#e8dcc0'), 0.35), -12)
+    ellipse(876, 1002, 66, 10, mix(WOOD_D, C('#e8dcc0'), 0.18))
+    poly([(814, 1000), (826, 900), (926, 900), (938, 1000)], C('#e8dcc0'))
+    poly([(826, 900), (926, 900), (920, 870), (832, 870)], C('#d9c9a4'))
+    ellipse(876, 872, 36, 12, C('#ffffff'))
+    text('FLOUR', 876, 922, 21, WOOD_D, 0.06)
+    paw_print(876, 968, 1.0, mix(WOOD, C('#e8dcc0'), 0.35), -12)
     for px, py in [(748, 962), (806, 994)]:
         ellipse(px, py, 42, 26, C('#d99a4e')); ellipse(px, py - 4, 30, 17, RED)
         circle(px - 8, py - 8, 5, mix(RED, C('#ffffff'), 0.5))
